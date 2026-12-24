@@ -1,0 +1,33 @@
+{
+	# Cloudflare provides HTTPS.
+	auto_https off
+}
+
+import games/*.caddy
+
+http://www.{$BASE_DOMAIN} {
+	redir {$HOME_URL}{uri} permanent
+}
+
+# Any other address.
+http:// {
+	header Content-Type "text/html; charset=utf-8"
+	respond <<HTML
+		<!doctype html>
+		<html lang="en">
+			<head>
+				<meta charset="utf-8">
+				<meta name="viewport" content="width=device-width, initial-scale=1">
+				<title>No game here · Quantum Arcade</title>
+				<style>
+					body { max-width: 40rem; margin: 20vh auto 0; padding: 0 1.5rem; background: #0b1016; color: #edf3f5; font-family: system-ui, sans-serif; line-height: 1.5; }
+					a { color: #46e6f0; }
+				</style>
+			</head>
+			<body>
+				<h1>No game here</h1>
+				<p>There is no game at this address. <a href="{$HOME_URL}">See all the games</a></p>
+			</body>
+		</html>
+		HTML 404
+}

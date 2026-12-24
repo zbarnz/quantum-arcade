@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Example Game · Quantum Arcade</title>
+		<style>
+			body {
+				max-width: 36rem;
+				margin: 0 auto;
+				padding: 1.5rem;
+				background: #1c1420;
+				color: #fbf1ee;
+				font: 1rem/1.5 system-ui, sans-serif;
+			}
+			a {
+				color: #ffb347;
+			}
+			h1 {
+				margin: 3rem 0 0.5rem;
+			}
+			form {
+				display: flex;
+				gap: 0.5rem;
+				margin: 1.5rem 0;
+			}
+			input,
+			button {
+				padding: 0.6rem 0.9rem;
+				border: 1px solid #7a5a6b;
+				border-radius: 6px;
+				background: #2b1f30;
+				color: inherit;
+				font: inherit;
+			}
+			input {
+				flex: 1;
+				min-width: 0;
+			}
+			button {
+				border-color: #ffb347;
+				background: #ffb347;
+				color: #1c1420;
+				font-weight: 600;
+			}
+			button:disabled {
+				opacity: 0.5;
+			}
+			ol {
+				padding: 0;
+				list-style: none;
+				overflow-wrap: anywhere;
+			}
+		</style>
+	</head>
+	<body>
+		<a href="%HOME_URL%">← Quantum Arcade</a>
+		<h1>Example Game</h1>
+		<p>Send a message and the server sends it straight back.</p>
+		<p id="connection" role="status">Connecting…</p>
+		<form>
+			<input aria-label="Message" maxlength="200" required autocomplete="off" />
+			<button disabled>Send</button>
+		</form>
+		<ol></ol>
+
+		<script>
+			const connection = document.querySelector('#connection');
+			const form = document.querySelector('form');
+			const input = document.querySelector('input');
+			const button = document.querySelector('button');
+			const echoes = document.querySelector('ol');
+			let socket;
+
+			function connect() {
+				socket = new WebSocket(`${location.protocol.replace('http', 'ws')}//${location.host}/ws`);
+				socket.onopen = () => {
+					connection.textContent = 'Connected';
+					button.disabled = false;
+				};
+				socket.onmessage = ({ data }) => {
+					const item = document.createElement('li');
+					item.textContent = `Echo: ${data}`;
+					echoes.prepend(item);
+				};
+				socket.onclose = ({ code }) => {
+					button.disabled = true;
+					connection.textContent =
+						code === 1013
+							? 'The game is full. Trying again…'
+							: 'Cannot reach the game server. Trying again…';
+					setTimeout(connect, 3000);
+				};
+			}
+
+			form.addEventListener('submit', (event) => {
+				event.preventDefault();
+				if (socket.readyState !== WebSocket.OPEN) return;
+				socket.send(input.value);
+				input.value = '';
+			});
+
+			connect();
+		</script>
+	</body>
+</html>

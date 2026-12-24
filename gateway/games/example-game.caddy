@@ -1,0 +1,12 @@
+# One container serves everything. A game with a separate game server sends /ws, and /arcade/status if that is where the
+# player count lives, to that container instead.
+http://example-game.{$BASE_DOMAIN} {
+	@ws path /ws /ws/*
+	handle @ws {
+		uri strip_prefix /ws
+		reverse_proxy example-game-web:3000
+	}
+	handle {
+		reverse_proxy example-game-web:3000
+	}
+}

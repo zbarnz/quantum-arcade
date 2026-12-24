@@ -1,0 +1,30 @@
+name: arcade-gateway
+
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    mem_limit: 256m
+    # Lets `caddy reload` find the Caddyfile by itself.
+    working_dir: /etc/caddy
+    ports:
+      # Only this machine can connect. In production, traffic arrives through the tunnel.
+      - 127.0.0.1:80:80
+    environment:
+      BASE_DOMAIN: ${BASE_DOMAIN:-localhost}
+      HOME_URL: ${HOME_URL:-http://localhost:5173}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./games:/etc/caddy/games:ro
+      - caddy-data:/data
+    networks:
+      - default
+      - arcade
+
+networks:
+  # Games join this network from their own Compose files.
+  arcade:
+    name: arcade
+
+volumes:
+  caddy-data:

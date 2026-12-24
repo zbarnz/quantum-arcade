@@ -1,0 +1,19 @@
+# Production additions: docker compose -f compose.yml -f compose.prod.yml up -d
+services:
+  caddy:
+    environment:
+      BASE_DOMAIN: ${BASE_DOMAIN:?set it in gateway/.env}
+      HOME_URL: ${HOME_URL:?set it in gateway/.env}
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    mem_limit: 256m
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set it in gateway/.env}
+    depends_on:
+      - caddy
+    # Not on the arcade network, so it can only reach games through Caddy.
+    networks:
+      - default

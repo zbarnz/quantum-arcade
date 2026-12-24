@@ -1,6 +1,6 @@
 # Quantum Arcade
 
-The home page for [quantumarcade.win](https://quantumarcade.win), and later the gateway that routes traffic to each game.
+The home page for [quantumarcade.win](https://quantumarcade.win), and the gateway that routes traffic to each game.
 The full design is in [quantumarcade_spec.md](quantumarcade_spec.md). The rules every game follows are in
 [quantumarcade_game_spec.md](quantumarcade_game_spec.md).
 
@@ -22,6 +22,25 @@ npm test
 npm run build      # output in build/
 ```
 
-## Add a game to the home page
+## Run games locally
 
-Add an entry to [src/lib/games.ts](src/lib/games.ts) and a 16:9 thumbnail to `static/games/`. `npm test` checks both.
+Needs Docker. Start the gateway first, because it creates the network that games join:
+
+```
+docker compose -f gateway/compose.yml up -d
+docker compose -f example-game/compose.yml up -d --build
+```
+
+The example game is then at http://example-game.localhost, and `npm run dev` shows its player count. To stop them,
+games first:
+
+```
+docker compose -f example-game/compose.yml down
+docker compose -f gateway/compose.yml down
+```
+
+The gateway needs port 80 on your machine.
+
+## Add a game
+
+Follow [docs/adding-a-game.md](docs/adding-a-game.md).

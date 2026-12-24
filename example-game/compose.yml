@@ -1,0 +1,19 @@
+name: example-game
+
+services:
+  # Every game shares the arcade network, where service names are also hostnames. Starting them with the slug keeps two
+  # games from answering to the same name.
+  example-game-web:
+    build: .
+    image: example-game-web
+    container_name: example-game-web
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      HOME_URL: ${HOME_URL:-https://quantumarcade.win}
+    networks:
+      - arcade
+
+networks:
+  arcade:
+    external: true

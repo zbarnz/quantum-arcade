@@ -226,10 +226,10 @@ reference for new games. Its entry is `live` in local development and `hidden` i
 
 ### M2: Gateway and example game, running locally
 
-- [ ] One documented command starts the gateway, and another starts the example game
-- [ ] `http://example-game.localhost` loads, and its WebSocket echo works through Caddy
-- [ ] The home page shows its live player count
-- [ ] Stopping the example game leaves the gateway running and shows "Offline"
+- [x] One documented command starts the gateway, and another starts the example game
+- [x] `http://example-game.localhost` loads, and its WebSocket echo works through Caddy
+- [x] The home page shows its live player count
+- [x] Stopping the example game leaves the gateway running and shows "Offline"
 
 ### M3: Public
 
