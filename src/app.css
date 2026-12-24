@@ -1,0 +1,32 @@
+:root {
+	--night: #0b1016;
+	--panel: #141c25;
+	--line: #2a3744;
+	--text: #edf3f5;
+	--muted: #9eb0bc;
+	--cyan: #46e6f0;
+	--coral: #ff5d73;
+	--green: #6ff2a0;
+
+	color-scheme: dark;
+	background: var(--night);
+	color: var(--text);
+	font-family: system-ui, sans-serif;
+	line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}
